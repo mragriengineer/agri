@@ -36,12 +36,17 @@ const scrollRevealTargets = [
   'main > section:not(.hero) > .steps > article',
   'main > section:not(.hero) > .why-grid > article',
   'main > section:not(.hero) > .audience-list > article',
-  'main > section:not(.hero) > .faq-list > details'
+  'main > section:not(.hero) > .faq-list > details',
+  '#contact > .contact-content',
+  '#contact > .enquiry-form'
 ].join(',');
 
 document.querySelectorAll(scrollRevealTargets).forEach((el, index) => {
   el.classList.add('scroll-reveal');
   el.style.setProperty('--reveal-delay', `${(index % 4) * 45}ms`);
+  if (el.getBoundingClientRect().top < window.innerHeight * .92) {
+    el.classList.add('in-view');
+  }
 });
 
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
