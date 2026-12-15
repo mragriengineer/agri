@@ -69,10 +69,15 @@ form.addEventListener('submit', async event => {
   const payload = Object.fromEntries(formData.entries());
   const projectType = String(payload.service || '').trim();
   payload.projectType = projectType;
-  payload.service = legacyServices[projectType] || projectType;
   payload.message = `Website project selection: ${projectType}\n\n${payload.message}`;
   const phoneDigits = String(payload.phone || '').replace(/\D/g, '');
   const customerEmail = String(payload.email || '').trim();
+  const serviceCandidates = [...new Set([
+    legacyServices[projectType],
+    projectType,
+    'Other',
+    'Other agricultural or allied project'
+  ].filter(Boolean))];
 
   if (phoneDigits.length < 7 || phoneDigits.length > 15) {
     status.textContent = 'Please enter a valid phone number, including the country code if applicable.';
@@ -85,26 +90,40 @@ form.addEventListener('submit', async event => {
   submitButton.innerHTML = 'Sending… <span class="button-icon" aria-hidden="true">…</span>';
 
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-
-    if (response.redirected && response.url.startsWith('https://accounts.google.com/')) {
-      throw new Error('Google is redirecting the enquiry service to sign-in. The Apps Script web app needs public access.');
-    }
-    if (!response.ok) {
-      throw new Error(`The enquiry service returned HTTP ${response.status}. Check that the Apps Script web app is deployed for public access.`);
-    }
-    const responseText = await response.text();
     let result;
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      throw new Error('The enquiry service returned an unexpected response. Check the Apps Script deployment and try again.');
+    let lastServiceError;
+    for (const service of serviceCandidates) {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, service })
+      });
+
+      if (response.redirected && response.url.startsWith('https://accounts.google.com/')) {
+        throw new Error('Google is redirecting the enquiry service to sign-in. The Apps Script web app needs public access.');
+      }
+      if (!response.ok) {
+        throw new Error(`The enquiry service returned HTTP ${response.status}. Check that the Apps Script web app is deployed for public access.`);
+      }
+      const responseText = await response.text();
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error('The enquiry service returned an unexpected response. Check the Apps Script deployment and try again.');
+      }
+
+      if (result.ok) break;
+      if (result.error !== 'Please select a valid service.') {
+        if (/email address/i.test(result.error || '') && !customerEmail) {
+          throw new Error('The website form allows email to be left blank, but the connected Google Sheet script still requires it. Please deploy the updated Code.gs, or enter an email address for now.');
+        }
+        throw new Error(result.error || 'The enquiry could not be saved. Please try again.');
+      }
+      lastServiceError = result.error;
     }
-    if (!result.ok) throw new Error(result.error || 'The enquiry could not be saved. Please try again.');
+    if (!result?.ok) {
+      throw new Error(lastServiceError || 'The enquiry could not be saved. Please try again.');
+    }
 
     form.reset();
     status.textContent = result.emailWarnings?.length
