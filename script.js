@@ -133,7 +133,9 @@ form.addEventListener('submit', async event => {
     if (error instanceof TypeError) {
       status.textContent = 'The Google Apps Script endpoint is not publicly reachable. In Apps Script, set the web app to execute as you and allow access to Anyone, deploy a new version, then try again. You can also email mragriengineer@gmail.com.';
     } else {
-      status.textContent = `${error.message} You can also email mragriengineer@gmail.com.`;
+      status.textContent = /Apps Script still requires it/i.test(error.message)
+        ? error.message
+        : `${error.message} You can also email mragriengineer@gmail.com.`;
     }
     status.classList.add('error');
   } finally {
