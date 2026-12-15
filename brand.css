@@ -314,7 +314,7 @@ h2 em {
 .trust-strip p {
   margin: 0;
   color: #53675f;
-  font: 8px var(--mono);
+  font: 9px var(--mono);
   letter-spacing: .1em;
 }
 
@@ -418,7 +418,7 @@ h2 em {
 
 .section-label {
   color: #647a71;
-  font: 9px var(--mono);
+  font: 10px var(--mono);
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -1021,7 +1021,7 @@ h2 em {
 
 .form-status {
   color: #356a49;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .form-status.error {
@@ -2034,13 +2034,13 @@ footer small {
 .form-grid textarea {
   width: 100%;
   min-width: 0;
-  min-height: 46px;
+  min-height: 48px;
   padding: 11px 12px;
   border: 1px solid #d4ded4;
   border-radius: 2px;
   background: #fff;
   color: #203d4e;
-  font: 11px/1.5 var(--sans);
+  font: 12px/1.5 var(--sans);
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 
@@ -2169,6 +2169,31 @@ footer small {
 }
 
 @media (max-width: 680px) {
+  .site-header .menu-button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
+
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 11px var(--page-gutter);
+  }
+
+  .trust-strip p {
+    padding: 8px 4px;
+    font-size: 9px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .trust-strip > span {
+    display: none;
+  }
+
   .intro-grid,
   .why-heading,
   .audience-section {
@@ -2249,6 +2274,11 @@ footer small {
 }
 
 @media (max-width: 420px) {
+  .trust-strip p {
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+
   .project-choice-grid {
     grid-template-columns: 1fr;
   }
