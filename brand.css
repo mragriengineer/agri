@@ -68,7 +68,7 @@ textarea:focus-visible {
 
 .site-header nav {
   gap: clamp(16px, 2.2vw, 34px);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .site-header nav > a:not(.nav-cta) {
@@ -405,7 +405,7 @@ h2 em {
 .principles p,
 .steps p {
   color: #61736d;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.85;
 }
 
@@ -863,7 +863,7 @@ h2 em {
 
 .faq-list summary {
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .faq-list summary span {
@@ -873,7 +873,7 @@ h2 em {
 .faq-list details p {
   margin-top: 12px;
   color: #60736c;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .contact.section-pad {
@@ -1055,7 +1055,7 @@ footer .logo-image {
 footer > p {
   margin: 0;
   color: #c3d2c8;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.8;
 }
 
@@ -1068,7 +1068,7 @@ footer > div {
 
 footer > div a {
   color: #e5eee7;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 footer > div a:hover {
@@ -1558,7 +1558,7 @@ footer small {
 }
 
 .division-summary small {
-  font: 9px/1.55 var(--sans);
+  font: 10px/1.55 var(--sans);
 }
 
 .division-toggle,
@@ -1586,7 +1586,7 @@ footer small {
 .division-details p {
   margin: 0 0 11px;
   color: #60736c;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.65;
 }
 
@@ -1602,7 +1602,7 @@ footer small {
   position: relative;
   padding-left: 12px;
   color: #425c54;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.55;
 }
 
@@ -1675,7 +1675,7 @@ footer small {
 
 .project-choice-copy small {
   color: #d6e5c7;
-  font: 8px var(--mono);
+  font: 9px var(--mono);
   letter-spacing: .06em;
 }
 
@@ -1686,7 +1686,7 @@ footer small {
 .project-choice-copy b {
   margin-top: 3px;
   color: rgba(255, 255, 255, .88);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -1704,7 +1704,7 @@ footer small {
   gap: 18px;
   color: var(--ink);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   list-style: none;
 }
@@ -1730,19 +1730,19 @@ footer small {
 
 .additional-projects strong {
   color: var(--forest);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .additional-projects span {
   color: #667771;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.65;
 }
 
 .portfolio-disclaimer {
   margin: 13px 0 0;
   color: #6a7a73;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .why-section {
@@ -1796,7 +1796,7 @@ footer small {
 .why-grid p {
   margin: 0;
   color: #60736c;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.75;
 }
 
@@ -1804,7 +1804,7 @@ footer small {
   max-width: 900px;
   margin: 20px 0 0;
   color: #60736c;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.75;
 }
 
@@ -1824,7 +1824,7 @@ footer small {
   max-width: 390px;
   margin: 18px 0 0;
   color: #60736c;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.85;
 }
 
@@ -1852,7 +1852,7 @@ footer small {
 .audience-list p {
   margin: 0;
   color: #60736c;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
 }
 
@@ -1952,7 +1952,7 @@ footer small {
 .contact-link-copy strong {
   overflow: hidden;
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-overflow: ellipsis;
 }
@@ -2008,7 +2008,7 @@ footer small {
   flex-direction: column;
   gap: 7px;
   color: #294354;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
