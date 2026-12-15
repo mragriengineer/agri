@@ -53,6 +53,7 @@ form.addEventListener('submit', async event => {
   }
 
   const submitButton = form.querySelector('button[type="submit"]');
+  const defaultButtonLabel = 'Send project enquiry';
   const formData = new FormData(form);
   const payload = Object.fromEntries(formData.entries());
   const phoneDigits = String(payload.phone || '').replace(/\D/g, '');
@@ -66,7 +67,7 @@ form.addEventListener('submit', async event => {
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = 'Sending…';
+  submitButton.innerHTML = 'Sending… <span class="button-icon" aria-hidden="true">…</span>';
 
   try {
     const response = await fetch(endpoint, {
@@ -103,6 +104,6 @@ form.addEventListener('submit', async event => {
     status.classList.add('error');
   } finally {
     submitButton.disabled = false;
-    submitButton.innerHTML = 'Request a consultation <span>↗</span>';
+    submitButton.innerHTML = `${defaultButtonLabel} <span class="button-icon" aria-hidden="true">↗</span>`;
   }
 });

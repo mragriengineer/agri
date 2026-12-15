@@ -228,20 +228,32 @@
           <h2>What are you<br />hoping to <em>develop?</em></h2>
           <p>Tell us the essentials. We’ll get in touch to understand your project and discuss a useful next step.</p>
           <div class="contact-methods">
-            <a href="tel:+919444821267"><span>CALL</span>9444821267 <b>↗</b></a>
-            <a href="https://wa.me/919444821267" target="_blank" rel="noopener noreferrer"><span>WHATSAPP</span>Chat with our team <b>↗</b></a>
-            <a href="https://www.instagram.com/mr_agri_engineer?avpt=MTV5cW5paWVhOXZ4dA==" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM</span>@mr_agri_engineer <b>↗</b></a>
-            <a href="mailto:mragriengineer@gmail.com"><span>EMAIL</span>mragriengineer@gmail.com <b>↗</b></a>
+            <a href="tel:+919444821267" aria-label="Call Mr Agri Engineer at 9444821267">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 3.8 9.5 7l-1.6 2a14 14 0 0 0 7.1 7.1l2-1.6 3.2 2.3-.6 3a1.8 1.8 0 0 1-2 1.4A18.7 18.7 0 0 1 3 6.4a1.8 1.8 0 0 1 1.4-2l2.8-.6Z"/></svg></span>
+              <span class="contact-link-copy"><small>CALL US</small><strong>9444821267</strong></span><b class="contact-link-arrow" aria-hidden="true">↗</b>
+            </a>
+            <a href="https://wa.me/919444821267" target="_blank" rel="noopener noreferrer" aria-label="Chat with Mr Agri Engineer on WhatsApp">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4a8.2 8.2 0 1 1 15.1-4.3Z"/><path d="M9 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.3 1-.7 1.3-.5.4-1.1.5-1.7.4a9.3 9.3 0 0 1-5.8-5.1c-.2-.6-.3-1.2 0-1.8.2-.3.5-.5.8-.5Z"/></svg></span>
+              <span class="contact-link-copy"><small>WHATSAPP</small><strong>Chat with our team</strong></span><b class="contact-link-arrow" aria-hidden="true">↗</b>
+            </a>
+            <a href="https://www.instagram.com/mr_agri_engineer?avpt=MTV5cW5paWVhOXZ4dA==" target="_blank" rel="noopener noreferrer" aria-label="Visit Mr Agri Engineer on Instagram">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.7 6.5h.01"/></svg></span>
+              <span class="contact-link-copy"><small>INSTAGRAM</small><strong>@mr_agri_engineer</strong></span><b class="contact-link-arrow" aria-hidden="true">↗</b>
+            </a>
+            <a href="mailto:mragriengineer@gmail.com" aria-label="Email Mr Agri Engineer">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="contact-link-copy"><small>EMAIL</small><strong>mragriengineer@gmail.com</strong></span><b class="contact-link-arrow" aria-hidden="true">↗</b>
+            </a>
           </div>
         </div>
         <form class="enquiry-form reveal" id="enquiryForm">
-          <div class="form-heading"><span>PROJECT ENQUIRY</span><h3>Tell us where you want to begin.</h3><p>Required fields are marked with an asterisk.</p></div>
+          <div class="form-heading"><span>PROJECT ENQUIRY</span><h3>Let’s talk about your farm.</h3><p>Share a few details to help us understand what you have in mind.</p><small><b aria-hidden="true">*</b> Required information</small></div>
           <input type="hidden" name="source" value="Website" />
           <div class="form-grid">
-            <label>Name *<input name="name" required autocomplete="name" maxlength="100" placeholder="Your name" /></label>
-            <label>Phone number *<input name="phone" type="tel" required autocomplete="tel" maxlength="30" placeholder="Include country code if outside India" /></label>
-            <label class="full">Location *<input name="location" required autocomplete="address-level2" maxlength="160" placeholder="Village, district, state" /></label>
-            <label class="full">Type of project *
+            <label><span class="field-label">Your name <b aria-hidden="true">*</b></span><input name="name" required autocomplete="name" maxlength="100" placeholder="Enter your name" /></label>
+            <label><span class="field-label">Phone number <b aria-hidden="true">*</b></span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="30" placeholder="Your preferred contact number" /></label>
+            <label class="full"><span class="field-label">Project location <b aria-hidden="true">*</b></span><input name="location" required autocomplete="address-level2" maxlength="160" placeholder="Village / town, district, state" /></label>
+            <label class="full"><span class="field-label">What would you like to develop? <b aria-hidden="true">*</b></span>
               <select name="service" required>
                 <option value="">Choose a project type</option>
                 <option>Complete agricultural farm</option>
@@ -255,13 +267,13 @@
                 <option>Other agricultural or allied project</option>
               </select>
             </label>
-            <label class="full">Short project description *<textarea name="message" required rows="4" maxlength="3000" placeholder="What are you hoping to develop?"></textarea></label>
-            <label>Email address <span class="optional-label">Optional</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" /></label>
-            <label>Approximate land size <span class="optional-label">Optional</span><input name="landSize" maxlength="80" placeholder="For example, 2 acres" /></label>
-            <label class="full">Approximate budget <span class="optional-label">Optional</span><input name="budget" maxlength="80" placeholder="If known" /></label>
+            <label class="full"><span class="field-label">Tell us a little about your project <b aria-hidden="true">*</b></span><textarea name="message" required rows="4" maxlength="3000" placeholder="Your idea, plans, or questions — it’s okay if you’re still exploring."></textarea></label>
+            <label><span class="field-label">Email address <small>Optional</small></span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" /></label>
+            <label><span class="field-label">Approximate land size <small>Optional</small></span><input name="landSize" maxlength="80" placeholder="For example, 2 acres" /></label>
+            <label class="full"><span class="field-label">Approximate budget <small>Optional</small></span><input name="budget" maxlength="80" placeholder="Share if you have an estimate" /></label>
             <label class="website-field" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
           </div>
-          <div class="form-bottom"><p class="form-status" id="formStatus" role="status" aria-live="polite"></p><button class="button button-primary" type="submit">Request a consultation <span>↗</span></button></div>
+          <div class="form-bottom"><p class="form-status" id="formStatus" role="status" aria-live="polite"></p><button class="button button-primary" type="submit">Send project enquiry <span class="button-icon" aria-hidden="true">↗</span></button></div>
           <p class="form-privacy">Your details are used to respond to your project enquiry. Email is optional.</p>
         </form>
         <div class="contact-mark" aria-hidden="true">✦</div>
