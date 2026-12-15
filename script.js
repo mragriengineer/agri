@@ -27,8 +27,9 @@ const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     entry.target.classList.add('in-view');
     observer.unobserve(entry.target);
   }
-}), { threshold: .12 });
+}), { threshold: .08, rootMargin: '0px 0px -4% 0px' });
 
+document.documentElement.classList.add('motion-ready');
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const form = document.querySelector('#enquiryForm');
