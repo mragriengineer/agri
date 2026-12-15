@@ -4,12 +4,23 @@ const nav = document.querySelector('nav');
 menuButton.addEventListener('click', () => {
   const opened = nav.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', opened);
+  menuButton.setAttribute('aria-label', opened ? 'Close menu' : 'Open menu');
 });
 
 document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open');
   menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open menu');
 }));
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+    menuButton.focus();
+  }
+});
 
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {

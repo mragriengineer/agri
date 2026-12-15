@@ -31,11 +31,20 @@ const STATUSES = [
 ];
 const SOURCES = ['Website', 'Instagram', 'WhatsApp', 'Phone', 'Referral', 'Other'];
 const SERVICES = [
-  'Farm planning',
-  'Site & soil assessment',
-  'Detailed project report',
-  'Farmhouse planning',
-  'Execution coordination',
+  'Complete farm development',
+  'Farm planning and development',
+  'Agricultural land development',
+  'Drip & sprinkler irrigation',
+  'Farmhouses & agricultural buildings',
+  'Dairy infrastructure',
+  'Poultry infrastructure',
+  'Goat & sheep infrastructure',
+  'Fish farming & aquaculture',
+  'Greenhouses & polyhouses',
+  'Fencing, farm roads & water management',
+  'Equipment & infrastructure sourcing',
+  'Project execution & contractor coordination',
+  'Farm operations & management support',
   'Other'
 ];
 
