@@ -115,7 +115,7 @@ form.addEventListener('submit', async event => {
       if (result.ok) break;
       if (result.error !== 'Please select a valid service.') {
         if (/email address/i.test(result.error || '') && !customerEmail) {
-          throw new Error('The website form allows email to be left blank, but the connected Google Sheet script still requires it. Please deploy the updated Code.gs, or enter an email address for now.');
+          throw new Error('Email is optional on the website, but the connected Google Apps Script still requires it. This enquiry was not submitted. Update and redeploy the Apps Script using the provided Code.gs, then try again.');
         }
         throw new Error(result.error || 'The enquiry could not be saved. Please try again.');
       }
