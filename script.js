@@ -33,6 +33,17 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const form = document.querySelector('#enquiryForm');
 const status = document.querySelector('#formStatus');
+const legacyServices = {
+  'Complete agricultural farm': 'Complete farm development',
+  'Dairy farm': 'Dairy infrastructure',
+  'Goat and sheep farm': 'Goat & sheep infrastructure',
+  'Poultry farm': 'Poultry infrastructure',
+  'Fish and aquaculture farm': 'Fish farming & aquaculture',
+  'Polyhouse or greenhouse': 'Greenhouses & polyhouses',
+  'Mushroom farm': 'Other',
+  'Irrigation or farm infrastructure': 'Drip & sprinkler irrigation',
+  'Other agricultural or allied project': 'Other'
+};
 
 document.querySelectorAll('[data-project-type]').forEach(link => {
   link.addEventListener('click', () => {
@@ -56,6 +67,10 @@ form.addEventListener('submit', async event => {
   const defaultButtonLabel = 'Send project enquiry';
   const formData = new FormData(form);
   const payload = Object.fromEntries(formData.entries());
+  const projectType = String(payload.service || '').trim();
+  payload.projectType = projectType;
+  payload.service = legacyServices[projectType] || projectType;
+  payload.message = `Website project selection: ${projectType}\n\n${payload.message}`;
   const phoneDigits = String(payload.phone || '').replace(/\D/g, '');
   const customerEmail = String(payload.email || '').trim();
 

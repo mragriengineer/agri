@@ -41,6 +41,16 @@ const SERVICES = [
   'Irrigation or farm infrastructure',
   'Other agricultural or allied project'
 ];
+const LEGACY_SERVICES = {
+  'Complete farm development': 'Complete agricultural farm',
+  'Dairy infrastructure': 'Dairy farm',
+  'Goat & sheep infrastructure': 'Goat and sheep farm',
+  'Poultry infrastructure': 'Poultry farm',
+  'Fish farming & aquaculture': 'Fish and aquaculture farm',
+  'Greenhouses & polyhouses': 'Polyhouse or greenhouse',
+  'Drip & sprinkler irrigation': 'Irrigation or farm infrastructure',
+  'Other': 'Other agricultural or allied project'
+};
 
 function setupAgriEnquiries() {
   const properties = PropertiesService.getScriptProperties();
@@ -175,7 +185,11 @@ function doPost(event) {
     }
 
     const message = requiredText_(data.message, 'Please tell us about your idea.', 3000);
-    const service = requiredText_(data.service, 'Please select a project type.', 80);
+    const submittedService = requiredText_(data.service, 'Please select a project type.', 80);
+    const selectedProjectType = optionalText_(data.projectType, 80);
+    const service = selectedProjectType && SERVICES.indexOf(selectedProjectType) !== -1
+      ? selectedProjectType
+      : LEGACY_SERVICES[submittedService] || submittedService;
     if (SERVICES.indexOf(service) === -1) throw new Error('Please select a valid service.');
     const source = optionalText_(data.source || 'Website', 30);
     if (SOURCES.indexOf(source) === -1) throw new Error('Please select a valid enquiry source.');

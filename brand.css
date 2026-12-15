@@ -947,6 +947,7 @@ h2 em {
   min-width: 0;
   padding: clamp(22px, 3.2vw, 40px);
   background: #fbfcf8;
+  color: var(--ink);
   box-shadow: 0 25px 65px rgba(4, 25, 37, .22);
 }
 
