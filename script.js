@@ -34,6 +34,12 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 const form = document.querySelector('#enquiryForm');
 const status = document.querySelector('#formStatus');
 
+document.querySelectorAll('[data-project-type]').forEach(link => {
+  link.addEventListener('click', () => {
+    form.elements.service.value = link.dataset.projectType;
+  });
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   status.textContent = '';
@@ -50,6 +56,7 @@ form.addEventListener('submit', async event => {
   const formData = new FormData(form);
   const payload = Object.fromEntries(formData.entries());
   const phoneDigits = String(payload.phone || '').replace(/\D/g, '');
+  const customerEmail = String(payload.email || '').trim();
 
   if (phoneDigits.length < 7 || phoneDigits.length > 15) {
     status.textContent = 'Please enter a valid phone number, including the country code if applicable.';
@@ -86,7 +93,7 @@ form.addEventListener('submit', async event => {
     form.reset();
     status.textContent = result.emailWarnings?.length
       ? `Your enquiry has been saved (${result.enquiryId}), but ${result.emailWarnings.join(' ')} Please contact us at mragriengineer@gmail.com if needed.`
-      : `Thank you. Your enquiry ${result.enquiryId ? `(${result.enquiryId}) ` : ''}has been received. Our team will contact you soon.`;
+      : `Thank you. Your enquiry ${result.enquiryId ? `(${result.enquiryId}) ` : ''}has been received. Our team will contact you soon${customerEmail ? ' by phone or email' : ' by phone'}.`;
   } catch (error) {
     if (error instanceof TypeError) {
       status.textContent = 'The Google Apps Script endpoint is not publicly reachable. In Apps Script, set the web app to execute as you and allow access to Anyone, deploy a new version, then try again. You can also email mragriengineer@gmail.com.';
@@ -96,6 +103,6 @@ form.addEventListener('submit', async event => {
     status.classList.add('error');
   } finally {
     submitButton.disabled = false;
-    submitButton.innerHTML = 'Send enquiry <span aria-hidden="true">→</span>';
+    submitButton.innerHTML = 'Request a consultation <span>↗</span>';
   }
 });

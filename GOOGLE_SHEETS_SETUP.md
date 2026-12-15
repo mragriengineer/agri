@@ -2,7 +2,7 @@
 
 The website form saves enquiries to the Mr Agri Engineer spreadsheet owned by your Google account. It does not use another company's spreadsheet. The current spreadsheet is [Mr Agri Engineer — Enquiries](https://docs.google.com/spreadsheets/d/1nzBQTJWt8TZ7BjL5RRSNDV-okuqQOscJtjTa7l4fR90/edit).
 
-**After the latest website update:** the project-type dropdown now includes the full farm-development service range. Update the Apps Script `SERVICES` list from [`google-apps-script/Code.gs`](./google-apps-script/Code.gs) and deploy a new web-app version before accepting submissions that use the new project types; an older deployed script will reject options it does not recognize.
+**After the latest website update:** the project-type dropdown and Apps Script `SERVICES` list now use the same nine project choices. The form requires name, phone, location, project type and a short description; email, land size and budget are optional. Replace the Apps Script source with [`google-apps-script/Code.gs`](./google-apps-script/Code.gs) and deploy a new web-app version so the endpoint applies these validation rules. Customer acknowledgement email is sent only when a valid email address is provided; the company notification is still attempted for every saved enquiry.
 
 ## Set up the sheet and endpoint
 
@@ -11,11 +11,11 @@ The website form saves enquiries to the Mr Agri Engineer spreadsheet owned by yo
 3. Select and run `setupAgriEnquiries`. Approve the additional Google Sheets and email permissions when prompted. This updates the existing `Enquiries` tab, preserves enquiry rows, adds the `Source`, `Notes`, and `Updated` columns, applies status/source dropdowns, and creates or refreshes the `Dashboard` tab. It must not create a replacement spreadsheet.
 4. Open the existing `Enquiries` tab to manage each lead. Choose a status from its dropdown; editing Status or Notes records the latest edit time in `Updated`. The Dashboard summarizes enquiry counts by status, source, and service, and shows recent enquiries.
 5. Choose **Deploy → Manage deployments**, edit the existing web app deployment, select **New version**, set **Execute as** to your account and **Who has access** to **Anyone**, then deploy. Keep the existing `/exec` URL in [`config.js`](./config.js); it remains the website endpoint.
-6. Submit a test enquiry with a valid email. Confirm the row appears in `Enquiries`, the Dashboard updates, and email arrives at `mragriengineer@gmail.com` and at the submitted customer address. Keep the spreadsheet private; only the Apps Script endpoint needs public access.
+6. Submit a test enquiry. Confirm the row appears in `Enquiries` and the Dashboard updates. The company notification is sent to `mragriengineer@gmail.com`; a customer acknowledgement is sent only if a valid email was provided. Keep the spreadsheet private; only the Apps Script endpoint needs public access.
 
-The website's project-type options must match the `SERVICES` list in the Apps Script. After updating website service choices, update the script's allowed services, run setup if its sheet layout changed, and deploy a new web-app version.
+The website's project-type options must match the `SERVICES` list in the Apps Script. The required enquiry fields are name, phone, location, service, and message. Email, land size and budget may be blank. After updating website service choices, update the script's allowed services and deploy a new web-app version.
 
-The status choices are `New`, `Contacted`, `Site Visit Planned`, `Proposal Sent`, `Follow-up`, `Confirmed`, `In Progress`, `Completed`, and `Not Proceeding`. The owner and customer acknowledgement emails are sent after the row is stored. Email notification failures are logged and returned separately; the form still confirms that an enquiry was saved when sheet storage succeeded. A valid customer email address is required for the acknowledgement workflow.
+The status choices are `New`, `Contacted`, `Site Visit Planned`, `Proposal Sent`, `Follow-up`, `Confirmed`, `In Progress`, `Completed`, and `Not Proceeding`. The company notification is attempted after the row is stored. A customer acknowledgement is sent only when the optional email address is supplied and valid. Email notification failures are logged and returned separately; the form still confirms that an enquiry was saved when sheet storage succeeded.
 
 ## If the form reports “Failed to fetch”
 

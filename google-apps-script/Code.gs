@@ -31,21 +31,15 @@ const STATUSES = [
 ];
 const SOURCES = ['Website', 'Instagram', 'WhatsApp', 'Phone', 'Referral', 'Other'];
 const SERVICES = [
-  'Complete farm development',
-  'Farm planning and development',
-  'Agricultural land development',
-  'Drip & sprinkler irrigation',
-  'Farmhouses & agricultural buildings',
-  'Dairy infrastructure',
-  'Poultry infrastructure',
-  'Goat & sheep infrastructure',
-  'Fish farming & aquaculture',
-  'Greenhouses & polyhouses',
-  'Fencing, farm roads & water management',
-  'Equipment & infrastructure sourcing',
-  'Project execution & contractor coordination',
-  'Farm operations & management support',
-  'Other'
+  'Complete agricultural farm',
+  'Dairy farm',
+  'Goat and sheep farm',
+  'Poultry farm',
+  'Fish and aquaculture farm',
+  'Polyhouse or greenhouse',
+  'Mushroom farm',
+  'Irrigation or farm infrastructure',
+  'Other agricultural or allied project'
 ];
 
 function setupAgriEnquiries() {
@@ -175,17 +169,17 @@ function doPost(event) {
       throw new Error('Please enter a valid phone number.');
     }
 
-    const email = requiredText_(data.email, 'Please enter your email address.', 254);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const email = optionalText_(data.email, 254);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new Error('Please enter a valid email address.');
     }
 
     const message = requiredText_(data.message, 'Please tell us about your idea.', 3000);
-    const service = optionalText_(data.service, 80);
-    if (service && SERVICES.indexOf(service) === -1) throw new Error('Please select a valid service.');
+    const service = requiredText_(data.service, 'Please select a project type.', 80);
+    if (SERVICES.indexOf(service) === -1) throw new Error('Please select a valid service.');
     const source = optionalText_(data.source || 'Website', 30);
     if (SOURCES.indexOf(source) === -1) throw new Error('Please select a valid enquiry source.');
-    const location = optionalText_(data.location, 160);
+    const location = requiredText_(data.location, 'Please enter the project location.', 160);
     const landSize = optionalText_(data.landSize, 80);
     const budget = optionalText_(data.budget, 80);
 
@@ -272,6 +266,8 @@ function sendEnquiryEmails_(enquiry) {
     console.error('Owner notification failed for ' + enquiry.enquiryId + ': ' + error);
     warnings.push('The enquiry was saved, but the company notification email could not be sent.');
   }
+
+  if (!enquiry.email) return warnings;
 
   const customerBody = [
       'Hello ' + enquiry.name + ',',
