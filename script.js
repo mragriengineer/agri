@@ -22,15 +22,37 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const scrollRevealTargets = [
+  'main > section:not(.hero) > .section-label',
+  'main > section:not(.hero) > .intro-grid',
+  'main > section:not(.hero) > .solutions-heading',
+  'main > section:not(.hero) > .project-head',
+  'main > section:not(.hero) > .process-top',
+  'main > section:not(.hero) > .why-heading',
+  'main > section:not(.hero) > .audience-copy',
+  'main > section:not(.hero) > .faq-copy',
+  'main > section:not(.hero) > .division-card',
+  'main > section:not(.hero) > .project-choice',
+  'main > section:not(.hero) > .steps > article',
+  'main > section:not(.hero) > .why-grid > article',
+  'main > section:not(.hero) > .audience-list > article',
+  'main > section:not(.hero) > .faq-list > details'
+].join(',');
+
+document.querySelectorAll(scrollRevealTargets).forEach((el, index) => {
+  el.classList.add('scroll-reveal');
+  el.style.setProperty('--reveal-delay', `${(index % 4) * 45}ms`);
+});
+
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {
     entry.target.classList.add('in-view');
     observer.unobserve(entry.target);
   }
-}), { threshold: .08, rootMargin: '0px 0px -4% 0px' });
+}), { threshold: .04, rootMargin: '0px 0px -7% 0px' });
 
 document.documentElement.classList.add('motion-ready');
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal, .scroll-reveal').forEach(el => observer.observe(el));
 
 const form = document.querySelector('#enquiryForm');
 const status = document.querySelector('#formStatus');
